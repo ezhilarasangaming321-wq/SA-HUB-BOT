@@ -287,19 +287,59 @@ async def on_ready():
 @bot.event
 async def on_member_join(member: discord.Member):
     guild = member.guild
-    welcome_ch = discord.utils.get(guild.text_channels, name="│✦・welcome")
-    verify_ch = discord.utils.get(guild.text_channels, name="│✦・verify-start")
+  welcome_ch = discord.utils.get(guild.text_channels, name="|✦ · welcome")
     if welcome_ch:
+        verify_ch = discord.utils.get(guild.text_channels, name="|✦ · verify-start")
+        rules_ch = discord.utils.get(guild.text_channels, name="rules")
+        chat_ch = discord.utils.get(guild.text_channels, name="general")
+
+        verify_mention = verify_ch.mention if verify_ch else "#verify-start"
+        rules_mention = rules_ch.mention if rules_ch else "#rules"
+        chat_mention = chat_ch.mention if chat_ch else "#general"
+
         embed = discord.Embed(
-            title="🔥 Welcome to SA Studio Hub!",
             description=(
-               f"Hey {member.mention}! Welcome to **SA.STUDIO | SA.EZHIL** community.\n"
-            f"Head over to {verify_ch.mention if verify_ch else '#verify-start'} to pick your Age & Role and unlock the server!"
+                f"🌿 **WELCOME TO SA STUDIO HUB**\n"
+                f"╭───〔 🌿 **WELCOME** 🌿 〕───╮\n\n"
+                f"✨ **HEY, {member.mention}!** ✨\n"
+                f"❤️ **WELCOME TO OUR WORLD** ❤️\n\n"
+                f"🎬 **EDIT • CREATE • DESIGN**\n"
+                f"⚡ **BUILD • EXPLORE • LEVEL UP**\n\n"
+                f"╰────────────────────╯\n\n"
+                f"📜 · **RULES** → {rules_mention}\n"
+                f"✅ · **VERIFY** → {verify_mention}\n"
+                f"💬 · **CHAT** → {chat_mention}\n"
+                f"🎮 · **STUDIO** → **SA.STUDIO | SA.EZHIL**\n\n"
+                f"────────────────────\n\n"
+                f"🌱 **MEET NEW CREATORS**\n"
+                f"💎 **CRAFT YOUR OWN STYLE**\n"
+                f"🔥 **BE PART OF THE JOURNEY**\n\n"
+                f"❤️ **GLAD TO HAVE YOU HERE!** ❤️\n"
+                f"✨ **LET THE FUN BEGIN!** ✨"
             ),
             color=0xDC2626
         )
-        embed.set_thumbnail(url=member.display_avatar.url)
-        await welcome_ch.send(content=member.mention, embed=embed)
+
+        banner_file = None
+        if os.path.exists(GAMES_BANNER_IMAGE):
+            banner_file = discord.File(GAMES_BANNER_IMAGE, filename=GAMES_BANNER_IMAGE)
+            embed.set_image(url=f"attachment://{GAMES_BANNER_IMAGE}")
+
+        embed.set_footer(text="SA.STUDIO • SA.EZHIL Community")
+
+        if banner_file:
+            await welcome_ch.send(
+                content=f"👑 Welcome to SA Studio Hub! {member.mention}",
+                embed=embed,
+                file=banner_file
+            )
+        else:
+            await welcome_ch.send(
+                content=f"👑 Welcome to SA Studio Hub! {member.mention}",
+                embed=embed
+            )
+
+    logs_ch = discord.utils.get(guild.text_channels, name="|⬣ · logs")
 
     logs_ch = discord.utils.get(guild.text_channels, name="│⬣・logs")
     if logs_ch:
