@@ -1,0 +1,35 @@
+name: SA Studio Hub Bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 7:00 AM IST -> 01:30 UTC (Runs for 5 hours until 12:00 PM)
+    - cron: '30 1 * * *'
+    # 12:00 PM IST -> 06:30 UTC (Runs for 5 hours until 5:00 PM)
+    - cron: '30 6 * * *'
+    # 5:00 PM IST -> 11:30 UTC (Runs for 5.5 hours until 10:30 PM)
+    - cron: '30 11 * * *'
+    # 10:30 PM IST -> 17:00 UTC (Runs for 1.5 hours until 12:00 AM)
+    - cron: '0 17 * * *'
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install discord.py
+
+      - name: Run Bot
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD }}
+          DISCORD: ${{ secrets.DISCORD }}
+        run: python sa_studio_hub.py
