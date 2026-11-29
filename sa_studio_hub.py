@@ -9,9 +9,9 @@ SERVER_NAME = "SA Studio Hub"
 
 # டிக்கெட் புக் பண்ணும்போது ஆட்டோவா அனுப்ப வேண்டிய இமேஜ் ஃபைல் பெயர்கள்
 # (இந்த இமேஜ் ஃபைல்களை இதே Python ஃபைல் இருக்குற ஃபோல்டர்ல வச்சுக்கோ)
-PHOTO_PLANS_IMAGE = "photo_plans.png"      # Basic & Medium Plan இமேஜ்
-VIDEO_PLANS_IMAGE = "video_plans.png"      # Video Editing Plans இமேஜ்
-GAMES_BANNER_IMAGE = "sa_studio_banner.png" # SA.STUDIO Banner இமேஜ்
+PHOTO_PLANS_IMAGE = "photo_plans.png"            # Basic & Medium Plan இமேஜ்
+VIDEO_PLANS_IMAGE = "video_plans.png"            # Video Editing Plans இமேஜ்
+GAMES_BANNER_IMAGE = "games_banner_image.png"  # SA.STUDIO Banner இமேஜ்
 # ==========================================
 
 intents = discord.Intents.default()
@@ -62,7 +62,7 @@ ROLES_CONFIG = [
     )),
 ]
 
-# 2. சர்வர் செக்‌ஷன்ஸ் & சேனல்கள்
+# 2. சர்வர் செக்ஷன்ஸ் & சேனல்கள்
 PUBLIC_CATEGORIES = {
     "📌 SA・INFO & GATEWAY": [
         ("│✦・verify-start", "Start here: Select your Age & Role to unlock the server"),
@@ -287,15 +287,15 @@ async def on_ready():
 @bot.event
 async def on_member_join(member: discord.Member):
     guild = member.guild
-  welcome_ch = discord.utils.get(guild.text_channels, name="|✦ · welcome")
+    welcome_ch = discord.utils.get(guild.text_channels, name="│✦・welcome")
     if welcome_ch:
-        verify_ch = discord.utils.get(guild.text_channels, name="|✦ · verify-start")
-        rules_ch = discord.utils.get(guild.text_channels, name="rules")
-        chat_ch = discord.utils.get(guild.text_channels, name="general")
+        verify_ch = discord.utils.get(guild.text_channels, name="│✦・verify-start")
+        rules_ch = discord.utils.get(guild.text_channels, name="│✦・rules")
+        chat_ch = discord.utils.get(guild.text_channels, name="│▸・game-chat")
 
         verify_mention = verify_ch.mention if verify_ch else "#verify-start"
         rules_mention = rules_ch.mention if rules_ch else "#rules"
-        chat_mention = chat_ch.mention if chat_ch else "#general"
+        chat_mention = chat_ch.mention if chat_ch else "#game-chat"
 
         embed = discord.Embed(
             description=(
@@ -338,8 +338,6 @@ async def on_member_join(member: discord.Member):
                 content=f"👑 Welcome to SA Studio Hub! {member.mention}",
                 embed=embed
             )
-
-    logs_ch = discord.utils.get(guild.text_channels, name="|⬣ · logs")
 
     logs_ch = discord.utils.get(guild.text_channels, name="│⬣・logs")
     if logs_ch:
@@ -503,7 +501,7 @@ async def build_sa_hub(ctx):
         if not discord.utils.get(guild.text_channels, name=ch_name):
             await guild.create_text_channel(ch_name, category=vault_cat, topic=topic, overwrites=owner_only_ow)
 
-    # 6. Logs செக்‌ஷன் (Owner, Co-Owner, Management-க்கு தெரியும்)
+    # 6. Logs செக்ஷன் (Owner, Co-Owner, Management-க்கு தெரியும்)
     logs_ow = {
         guild.default_role: discord.PermissionOverwrite(view_channel=False),
         owner_role: discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True),
