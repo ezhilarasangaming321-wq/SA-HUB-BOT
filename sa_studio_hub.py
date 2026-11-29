@@ -293,8 +293,8 @@ async def on_member_join(member: discord.Member):
         embed = discord.Embed(
             title="🔥 Welcome to SA Studio Hub!",
             description=(
-                f"வணக்கம் {member.mention}! **SA.STUDIO | SA.EZHIL** கம்யூனிட்டிக்கு வரவேற்கிறோம்.\n"
-                f"முதல்ல {verify_ch.mention if verify_ch else '#verify-start'} போய் உங்க Age & Role செலக்ட் பண்ணி சர்வரை அன்லாக் பண்ணுங்க!"
+               f"Hey {member.mention}! Welcome to **SA.STUDIO | SA.EZHIL** community.\n"
+            f"Head over to {verify_ch.mention if verify_ch else '#verify-start'} to pick your Age & Role and unlock the server!"
             ),
             color=0xDC2626
         )
