@@ -4,7 +4,7 @@ from discord.ext import commands
 from discord import ui
 
 # ================= CONFIG =================
-TOKEN = "MTU3NjUxMTY3NDU2NTc4NzcyOA.GUWNTL.mk25RmTlu_zE2pjcOAsb1xiIeQCmwocmpepkOk"  # உன்னோட Discord Bot Token இங்க போடு
+TOKEN = os.getenv("DISCORD")  # உன்னோட Discord Bot Token இங்க போடு
 SERVER_NAME = "SA Studio Hub"
 
 # டிக்கெட் புக் பண்ணும்போது ஆட்டோவா அனுப்ப வேண்டிய இமேஜ் ஃபைல் பெயர்கள்
